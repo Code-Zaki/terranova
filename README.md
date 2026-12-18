@@ -1,1 +1,92 @@
-# terranova
+# Terranova
+
+> Build Your Own World.
+
+Game 2D sandbox pixel art klasik (terinspirasi mekanik gameplay Growtopia, seluruh aset dibuat mandiri).
+Repositori ini berisi **Phase 0 — Fondasi** sesuai Rancangan Teknis v0.4. Belum ada gameplay: Phase 0 menyiapkan
+toolchain, konfigurasi, inti simulasi, pipeline aset, dan draf palet warna.
+
+## Menjalankan secara lokal
+
+Prasyarat: Node.js 20.19 atau lebih baru (disarankan 22; lihat `.nvmrc`).
+
+```bash
+npm ci            # pasang dependensi dari package-lock.json
+npm run dev       # server pengembangan di http://localhost:5173
+npm run verify    # typecheck + lint + format + tes + build
+```
+
+Untuk mencoba di ponsel pada jaringan Wi-Fi yang sama: `npm run dev -- --host`, lalu buka alamat yang tercetak.
+
+Yang tampil di Phase 0 adalah **scene uji**: 3 tile dan 1 karakter statis dari atlas yang dihasilkan generator,
+plus panel debug (FPS, waktu frame, p95). Ketuk atau klik kanvas untuk berganti antara skala bulat dan skala
+pecahan (untuk memeriksa ketajaman dan garis celah antar tile). F3 menyembunyikan panel debug; ketuk panel untuk
+mode ringkas.
+
+## Skrip
+
+| Skrip                  | Fungsi                                                       |
+| ---------------------- | ------------------------------------------------------------ |
+| `npm run dev`          | Server pengembangan Vite                                     |
+| `npm run build`        | Typecheck lalu build produksi ke `dist/`                     |
+| `npm run preview`      | Menyajikan hasil build                                       |
+| `npm run typecheck`    | `tsc --noEmit` (mode strict)                                 |
+| `npm run lint`         | ESLint, termasuk aturan batas `src/core`                     |
+| `npm run format`       | Prettier (tulis); `format:check` untuk pemeriksaan           |
+| `npm test`             | Vitest (seluruh tes)                                         |
+| `npm run assets`       | Membangun ulang atlas, swatch, style sheet, dan docs aset    |
+| `npm run assets:check` | Memastikan file aset yang di-commit sinkron dengan generator |
+| `npm run verify`       | Semua pemeriksaan di atas berurutan                          |
+
+## Meninjau palet warna (gerbang Phase 1)
+
+Phase 1 hanya dimulai setelah Anda menyetujui palet. Berkas untuk ditinjau:
+
+- `public/assets/palette-swatch.png` — lembar swatch bernomor (32 warna dasar + 15 ramp kustomisasi karakter)
+- `public/assets/stylesheet.png` — style sheet uji: 3 tile berulang dan 1 karakter statis
+- `docs/PALETTE.md` — tabel nomor, kunci, hex, dan peran tiap warna
+
+Mengubah palet: edit `tools/assets/palette.json`, lalu `npm run assets`. Generator menolak warna di luar palet.
+
+## Deploy ke Vercel
+
+1. Buat repositori GitHub baru, lalu dorong isi folder ini:
+   ```bash
+   git init && git add . && git commit -m "Phase 0: Fondasi"
+   git branch -M main
+   git remote add origin <URL-REPO-ANDA>
+   git push -u origin main
+   ```
+2. Di [vercel.com](https://vercel.com): **Add New → Project → Import** repositori tersebut.
+3. Pengaturan terbaca otomatis dari `vercel.json` (framework Vite, `npm ci`, `npm run build`, output `dist`).
+   Klik **Deploy**.
+4. Setiap push ke branch lain menghasilkan URL preview. Aset di `public/assets` sudah di-commit, sehingga build
+   Vercel tidak membutuhkan generator aset.
+
+## Struktur proyek
+
+Lihat `docs/ARCHITECTURE.md`. Ringkas:
+
+```
+src/core/         simulasi murni (tanpa DOM/PixiJS)
+src/config/       konfigurasi dan validasi
+src/data/         skema, definisi item/blok, tabel ID
+src/i18n/         teks Bahasa Indonesia
+src/persistence/  SaveRepository + implementasi in-memory
+src/render/       PixiJS (atlas, scene uji)
+src/ui/           HTML/CSS (panel debug, layar galat)
+src/platform/     akses API browser (jam sistem)
+tools/assets/     generator aset dan palet
+public/assets/    hasil generator (di-commit)
+docs/             arsitektur, keputusan, aset, performa, GDD
+tests/            Vitest
+```
+
+## Dokumen
+
+- `docs/ARCHITECTURE.md` — arsitektur dan aturan lapisan
+- `docs/DECISIONS.md` — log keputusan dan asumsi Phase 0
+- `docs/ASSETS.md`, `docs/PALETTE.md`, `docs/SPRITES.md` — pipeline aset, palet, dan frame
+- `docs/PERFORMANCE.md` — cara mengukur performa dan menguji dengan CPU throttle
+- `docs/GDD/` — salinan GDD v1.0.1 (referensi, tidak diubah)
+- `CHANGELOG.md`
