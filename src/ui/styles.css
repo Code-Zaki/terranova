@@ -1,0 +1,74 @@
+:root {
+  --ink: #1b1a2e;
+  --white: #ffffff;
+  --sky: #6bb8f2;
+  --stone: #b9bfd6;
+  --lava: #ff5a1f;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  background: var(--ink);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  color: var(--white);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app canvas {
+  display: block;
+  touch-action: none;
+}
+
+.debug-overlay {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  left: max(8px, env(safe-area-inset-left));
+  padding: 6px 8px;
+  border: 1px solid rgb(185 191 214 / 40%);
+  border-radius: 4px;
+  background: rgb(27 26 46 / 82%);
+  font-size: 11px;
+  line-height: 1.45;
+  white-space: pre;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.debug-overlay[hidden] {
+  display: none;
+}
+
+.fatal {
+  box-sizing: border-box;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: max(24px, env(safe-area-inset-top)) 20px 24px;
+  font-family: system-ui, sans-serif;
+}
+
+.fatal h1 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: var(--lava);
+}
+
+.fatal p {
+  margin: 0 0 12px;
+  color: var(--stone);
+}
+
+.fatal ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.6;
+}
