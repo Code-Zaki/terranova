@@ -1,0 +1,5 @@
+[
+  { "id": "basic_dirt", "nameKey": "item.basic_dirt.name", "category": "block", "stackMax": 200 },
+  { "id": "basic_grass", "nameKey": "item.basic_grass.name", "category": "block", "stackMax": 200 },
+  { "id": "basic_stone", "nameKey": "item.basic_stone.name", "category": "block", "stackMax": 200 }
+]
