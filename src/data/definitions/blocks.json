@@ -1,5 +1,0 @@
-[
-  { "itemId": "basic_dirt", "layer": "foreground", "solidity": "solid", "sprite": "tiles/dirt" },
-  { "itemId": "basic_grass", "layer": "foreground", "solidity": "solid", "sprite": "tiles/grass" },
-  { "itemId": "basic_stone", "layer": "foreground", "solidity": "solid", "sprite": "tiles/stone" }
-]
