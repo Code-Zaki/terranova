@@ -1,0 +1,26 @@
+[
+  {
+    "itemId": "basic_dirt",
+    "layer": "foreground",
+    "solidity": "solid",
+    "sprite": "tiles/dirt",
+    "autotile": "edge4",
+    "hitsToBreak": 3
+  },
+  {
+    "itemId": "basic_grass",
+    "layer": "foreground",
+    "solidity": "solid",
+    "sprite": "tiles/grass",
+    "autotile": "edge4",
+    "hitsToBreak": 3
+  },
+  {
+    "itemId": "basic_stone",
+    "layer": "foreground",
+    "solidity": "solid",
+    "sprite": "tiles/stone",
+    "autotile": "edge4",
+    "hitsToBreak": 6
+  }
+]
