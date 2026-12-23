@@ -3,8 +3,10 @@
 > Build Your Own World.
 
 Game 2D sandbox pixel art klasik (terinspirasi mekanik gameplay Growtopia, seluruh aset dibuat mandiri).
-Repositori ini berisi **Phase 0 — Fondasi** sesuai Rancangan Teknis v0.4. Belum ada gameplay: Phase 0 menyiapkan
-toolchain, konfigurasi, inti simulasi, pipeline aset, dan draf palet warna.
+Repositori ini berisi Phase 0 (fondasi) ditambah implementasi awal Visual Direction v2 dan mekanik Punch:
+dunia awal yang bisa dijelajahi, karakter beranimasi, Punch dengan jangkauan grid, blok yang dapat dihancurkan
+(progres hit tersimpan), drop dan pickup, kamera dan zoom, kontrol desktop dan mobile. Fitur lain (inventory penuh,
+farming, crafting, ekonomi, bot, penyimpanan IndexedDB, ekspansi) belum ada.
 
 ## Menjalankan secara lokal
 
@@ -18,10 +20,23 @@ npm run verify    # typecheck + lint + format + tes + build
 
 Untuk mencoba di ponsel pada jaringan Wi-Fi yang sama: `npm run dev -- --host`, lalu buka alamat yang tercetak.
 
-Yang tampil di Phase 0 adalah **scene uji**: 3 tile dan 1 karakter statis dari atlas yang dihasilkan generator,
-plus panel debug (FPS, waktu frame, p95). Ketuk atau klik kanvas untuk berganti antara skala bulat dan skala
-pecahan (untuk memeriksa ketajaman dan garis celah antar tile). F3 menyembunyikan panel debug; ketuk panel untuk
-mode ringkas.
+## Kontrol
+
+| Aksi           | Desktop                                | Mobile (landscape)                             |
+| -------------- | -------------------------------------- | ---------------------------------------------- |
+| Bergerak       | A / D atau panah kiri-kanan            | Tombol kiri dan kanan                          |
+| Lompat         | Spasi, W, atau panah atas              | Tombol lompat                                  |
+| Punch          | Klik blok (tahan untuk mengulang)      | Sentuh blok untuk memilih target, tombol Pukul |
+| Zoom (0,5x-2x) | Roda mouse                             | Cubit dua jari                                 |
+| Grid jangkauan | Tombol G atau `?grid=1`                | `?grid=1`                                      |
+| Panel debug    | F3 (sembunyikan); klik panel = ringkas | -                                              |
+
+Berjalan dan berlari otomatis: kecepatan terbentuk dari lamanya arah ditahan. Jangkauan Punch: 3 tile kiri/kanan
+dan 2 tile atas/bawah dari tile jangkar (titik tengah hitbox pada setengah tinggi); klik di luar jangkauan ditolak
+dan harus mendekat dulu. Di ponsel dalam mode portrait muncul layar instruksi memutar perangkat.
+
+Parameter query: `?grid=1` grid jangkauan, `?touch=1` memaksa kontrol sentuh di desktop, `?scene=test` scene uji
+Phase 0 (periksa ketajaman tile dan garis celah; ketuk untuk berganti skala bulat/pecahan).
 
 ## Skrip
 
@@ -42,8 +57,8 @@ mode ringkas.
 
 Phase 1 hanya dimulai setelah Anda menyetujui palet. Berkas untuk ditinjau:
 
-- `public/assets/palette-swatch.png` — lembar swatch bernomor (32 warna dasar + 15 ramp kustomisasi karakter)
-- `public/assets/stylesheet.png` — style sheet uji: 3 tile berulang dan 1 karakter statis
+- `public/assets/palette-swatch.png` — lembar swatch bernomor (81 warna dasar + 15 ramp kustomisasi karakter)
+- `public/assets/preview-scene.png`, `preview-debug-grid.png`, `character-sheet.png` — pratinjau yang dihasilkan generator
 - `docs/PALETTE.md` — tabel nomor, kunci, hex, dan peran tiap warna
 
 Mengubah palet: edit `tools/assets/palette.json`, lalu `npm run assets`. Generator menolak warna di luar palet.
@@ -73,7 +88,8 @@ src/config/       konfigurasi dan validasi
 src/data/         skema, definisi item/blok, tabel ID
 src/i18n/         teks Bahasa Indonesia
 src/persistence/  SaveRepository + implementasi in-memory
-src/render/       PixiJS (atlas, scene uji)
+src/render/       PixiJS (atlas, terrain autotile, karakter, latar, overlay)
+src/game/         perangkaian: input, UI (hotbar, kontrol sentuh), loop permainan
 src/ui/           HTML/CSS (panel debug, layar galat)
 src/platform/     akses API browser (jam sistem)
 tools/assets/     generator aset dan palet
